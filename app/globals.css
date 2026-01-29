@@ -1,26 +1,139 @@
+
 @import "tailwindcss";
+
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --navy-blue: #000033;
+  --gold: #B89352;
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), serif;
+}
+
+
+.bg-gold {
+  --tw-bg-opacity: 1;
+  background-color: rgb(154 122 55 / var(--tw-bg-opacity, 1));
+}
+
+
+.border-light_grey {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 206 211 / var(--tw-border-opacity, 1));
+}
+
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+
+.\!leading-\[130\%\] {
+  line-height: 130% !important;
+}
+
+
+.xll\:text-\[55px\] {
+  font-size: 55px;
+}
+.xll\:text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.xll\:text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+
+  .\!py-2\.5 {
+    padding-top: .625rem !important;
+    padding-bottom: .625rem !important;
+  }
+
+
+.hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+
+.hover\:bg-gold:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(154 122 55 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:border-white:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+
+
+.bg-primary {
+  background-color: #000124;
+}
+.xll\:text-38 {
+  font-size: 38px;
+}
+.font-bold {
+  font-weight: 700;
+}
+.lg\:text-22 {
+  font-size: 22px;
+}
+.xll\:text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+
+.text-gold {
+  --tw-text-opacity: 1;
+  color: rgb(154 122 55 / var(--tw-text-opacity, 1));
+}
+.containers {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1500px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+
+@media (min-width: 767px) {
+  .containers {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+
+@media (min-width: 1550px) {
+  .containers {
+    max-width: 1778px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+
+.hero-image:before {
+  background: linear-gradient(180deg, #09142b, rgba(5, 11, 24, 0) 43.75%, rgba(0, 0, 0, 0)), linear-gradient(246.56deg, rgba(4, 17, 37, .85) 25.19%, rgba(14, 28, 50, 0) 75.38%, rgba(0, 0, 0, 0) 83.89%);
+  z-index: -5;
+  transform: scaleX(-1);
 }

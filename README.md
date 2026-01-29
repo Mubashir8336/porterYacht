@@ -2,7 +2,45 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+### Environment Variables
+
+Create a `.env.local` file in the root directory with the following variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key_for_admin_authentication
+```
+
+### Setup Admin User
+
+Before accessing the admin dashboard, you need to create an admin user. You can do this by:
+
+1. **Using the API endpoint** (easiest):
+   ```bash
+   curl -X POST http://localhost:3000/api/admin/create \
+     -H "Content-Type: application/json" \
+     -d '{"username":"admin","password":"yourSecurePassword123"}'
+   ```
+   Or use any HTTP client like Postman, or create a simple HTML form to call this endpoint.
+
+2. **Using the script**:
+   ```bash
+   npx tsx scripts/createAdmin.ts [username] [password]
+   ```
+   Example:
+   ```bash
+   npx tsx scripts/createAdmin.ts admin mySecurePassword123
+   ```
+   If no arguments are provided, it will create an admin with username `admin` and password `admin123`.
+
+3. **Or manually create via MongoDB** - Create a document in the `admins` collection with:
+   - `username`: your admin username
+   - `password`: will be automatically hashed (minimum 6 characters)
+   - `role`: "admin"
+
+**Note:** After creating the admin, you may want to disable or protect the `/api/admin/create` endpoint in production for security.
+
+### Running the Development Server
 
 ```bash
 npm run dev
@@ -16,9 +54,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Admin Dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Access the admin dashboard at [http://localhost:3000/admin/dashboard](http://localhost:3000/admin/dashboard)
+
+You will be redirected to the login page if not authenticated. Use the admin credentials you created to log in.
+
+**Admin Dashboard Features:**
+- **Booking History**: View, edit, and delete all bookings submitted through the booking form
+- **Add Ships / Yachts**: Add, edit, and delete yachts that appear in the Featured Yachts section on the landing page
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load fonts.
 
 ## Learn More
 
